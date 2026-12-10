@@ -12,7 +12,13 @@ function getLocale(request: NextRequest): string {
     headers[key] = value
   })
   const languages = new Negotiator({ headers }).languages()
-  return match(languages, locales, defaultLocale)
+  try {
+    return match(languages, locales, defaultLocale)
+  } catch {
+    // No or malformed Accept-Language (many bots send none) → Negotiator
+    // yields ['*'], which `match` rejects with a RangeError.
+    return defaultLocale
+  }
 }
 
 /**
@@ -35,6 +41,8 @@ function isStaticAssetPath(pathname: string): boolean {
     pathname === '/llms-full.txt' ||
     pathname === '/ads.txt' ||
     pathname === '/favicon.ico' ||
+    pathname === '/icon' ||
+    pathname === '/apple-icon' ||
     pathname === '/manifest.webmanifest'
   ) {
     return true
