@@ -1,8 +1,10 @@
 # SuperFan Mundial 2026
 
+[![SuperFan Mundial 2026 home page: hero with trip prices and the 16 host cities, 16 stadiums and 48 teams](docs/screenshot.png)](https://www.superfaninfo.com)
+
 > A Spanish-language independent guide to the FIFA World Cup 2026 across Mexico, USA and Canada — engineered from day one to rank in search engines *and* be cited by LLMs (ChatGPT, Claude, Perplexity, Google AI Overviews).
 
-**Live:** [superfan1-aktz.vercel.app](https://superfan1-aktz.vercel.app)
+**Live:** [www.superfaninfo.com](https://www.superfaninfo.com)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000)
 ![React](https://img.shields.io/badge/React-19-61dafb)
